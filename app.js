@@ -1,19 +1,16 @@
 const $ = (seletor) => document.querySelector(seletor);
 const formReserva = $('#form-reserva');
 const formQuadra = $('#form-quadra');
-let reservaEditando = null; // id da reserva em edição (null = nova)
+let reservaEditando = null;
 let quadraEditando = null;
 let pedidoAgenda = 0;
 
-// ---------- utilidades ----------
 function avisar(texto, tipo = 'ok') {
   const aviso = $('#aviso');
   aviso.textContent = texto;
   aviso.className = tipo;
   aviso.hidden = !texto;
 }
-
-// Cria elementos usando textContent (evita injeção de HTML)
 function elemento(tag, texto = '', classe = '') {
   const el = document.createElement(tag);
   el.textContent = texto;
@@ -101,7 +98,6 @@ function limparQuadra() {
 }
 
 // ---------- agenda ----------
-// Retorna [começo, fim) do dia ou da semana (segunda a domingo)
 function intervalo() {
   const de = new Date(`${$('#data').value}T00:00`);
   const semana = $('#periodo').value === 'semana';
@@ -117,7 +113,7 @@ async function carregarAgenda() {
   const [de, ate] = intervalo();
   const filtro = '?' + new URLSearchParams({ de: de.toISOString(), ate: ate.toISOString() });
   const reservas = await reservasApi.listar(filtro);
-  if (pedido !== pedidoAgenda) return; // chegou uma resposta antiga
+  if (pedido !== pedidoAgenda) return;
 
   const lista = $('#lista-reservas');
   lista.replaceChildren();
