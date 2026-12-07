@@ -1,0 +1,1436 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quadra Marcada | Sistema de Reservas</title>
+
+    <style>
+        :root {
+            --primary: #20a75a;
+            --primary-dark: #168747;
+            --dark: #14251f;
+            --background: #f4f6f8;
+            --text: #202b28;
+            --muted: #78847e;
+            --border: #e8eee9;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+        }
+
+        button, input, select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* MENU LATERAL */
+        .sidebar {
+            width: 245px;
+            background: var(--dark);
+            color: white;
+            padding: 28px 20px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 45px;
+        }
+
+        .logo span {
+            color: #43d17b;
+        }
+
+        .menu a {
+            display: block;
+            color: #c5d4cc;
+            text-decoration: none;
+            padding: 14px;
+            margin-bottom: 8px;
+            border-radius: 9px;
+            transition: .2s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #284537;
+            color: white;
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            color: #9eafa5;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* CONTEÚDO */
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 32px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-size: 27px;
+        }
+
+        .topbar p {
+            color: var(--muted);
+            margin-top: 6px;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 11px 17px;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: .2s;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: #e9eeeb;
+            color: #34443a;
+        }
+
+        .btn-secondary:hover {
+            background: #dce5df;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        .btn-small {
+            padding: 7px 10px;
+            font-size: 12px;
+            margin: 2px;
+        }
+
+        /* INDICADORES */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .card {
+            background: white;
+            padding: 23px;
+            border-radius: 13px;
+            box-shadow: 0 3px 12px #00000008;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .card h2 {
+            font-size: 28px;
+            margin-top: 12px;
+        }
+
+        .green {
+            color: var(--primary);
+        }
+
+        /* SEÇÕES */
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 12px #00000008;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            font-size: 19px;
+        }
+
+        .section-header p {
+            color: var(--muted);
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        /* TABELAS */
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid #edf0ed;
+            font-size: 14px;
+        }
+
+        th {
+            color: #819087;
+            font-weight: 600;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            background: #e4f8eb;
+            color: #168747;
+        }
+
+        .empty {
+            text-align: center;
+            color: #89958e;
+            padding: 25px;
+        }
+
+        /* QUADRAS */
+        .courts {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .court {
+            border: 1px solid var(--border);
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .court-icon {
+            font-size: 30px;
+            margin-bottom: 13px;
+        }
+
+        .court h3 {
+            margin-bottom: 8px;
+        }
+
+        .court p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .court-actions {
+            margin-top: 15px;
+        }
+
+        /* AGENDA */
+        .agenda-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .agenda-controls input {
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+
+        .agenda-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(120px, 1fr));
+            gap: 10px;
+            overflow-x: auto;
+        }
+
+        .agenda-day {
+            background: #f7f9f7;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+            min-height: 150px;
+        }
+
+        .agenda-day h3 {
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .agenda-day .day-date {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .agenda-item {
+            background: #e4f8eb;
+            border-left: 3px solid var(--primary);
+            padding: 9px;
+            border-radius: 6px;
+            margin-bottom: 8px;
+            font-size: 12px;
+            cursor: pointer;
+            overflow-wrap: anywhere;
+        }
+
+        .agenda-item strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .agenda-empty {
+            color: #a0aaa4;
+            font-size: 12px;
+        }
+
+        /* MODAIS */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #00000070;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            z-index: 10;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 490px;
+            padding: 27px;
+            border-radius: 15px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 23px;
+        }
+
+        .close {
+            border: none;
+            background: none;
+            font-size: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dce4de;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--primary);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 22px;
+        }
+
+        .modal-actions button {
+            flex: 1;
+        }
+
+        .details p {
+            margin: 12px 0;
+            color: #56635b;
+        }
+
+        .details strong {
+            color: var(--text);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 1100px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .courts {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .menu {
+                display: flex;
+                overflow-x: auto;
+                gap: 5px;
+            }
+
+            .menu a {
+                white-space: nowrap;
+                margin: 0;
+            }
+
+            .sidebar-footer {
+                display: none;
+            }
+
+            .main {
+                padding: 20px 14px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .cards {
+                gap: 10px;
+            }
+
+            .card {
+                padding: 16px;
+            }
+
+            .card h2 {
+                font-size: 22px;
+            }
+
+            .courts {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">⚽ Quadra <span>Marcada</span></div>
+
+        <nav class="menu">
+            <a href="#inicio" class="active">▦ Início</a>
+            <a href="#reservas">▣ Reservas</a>
+            <a href="#agenda">▦ Agenda</a>
+            <a href="#quadras">⚽ Quadras</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Sistema de gerenciamento<br>
+            Quadra Marcada © 2026
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar" id="inicio">
+            <div>
+                <h1>Painel de Controle</h1>
+                <p>Gerencie suas quadras e reservas em um só lugar.</p>
+            </div>
+
+            <button class="btn" onclick="abrirModalReserva()">
+                + Nova reserva
+            </button>
+        </header>
+
+        <!-- INDICADORES -->
+        <section class="cards">
+
+            <div class="card">
+                <p>Total de reservas</p>
+                <h2 id="totalReservas">0</h2>
+            </div>
+
+            <div class="card">
+                <p>Quadras cadastradas</p>
+                <h2 id="totalQuadras">0</h2>
+            </div>
+
+            <div class="card">
+                <p>Reservas de hoje</p>
+                <h2 id="reservasHoje">0</h2>
+            </div>
+
+            <div class="card">
+                <p>Valor das reservas</p>
+                <h2 class="green" id="valorTotal">R$ 0,00</h2>
+            </div>
+
+        </section>
+
+        <!-- RESERVAS -->
+        <section class="section" id="reservas">
+
+            <div class="section-header">
+                <div>
+                    <h2>Reservas cadastradas</h2>
+                    <p>Consulte, edite ou exclua as reservas.</p>
+                </div>
+
+                <button class="btn" onclick="abrirModalReserva()">
+                    + Cadastrar
+                </button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Quadra</th>
+                            <th>Data</th>
+                            <th>Horário</th>
+                            <th>Valor</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="listaReservas"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- AGENDA -->
+        <section class="section" id="agenda">
+
+            <div class="section-header">
+                <div>
+                    <h2>Agenda de reservas</h2>
+                    <p>Visualize os horários reservados por dia ou semana.</p>
+                </div>
+            </div>
+
+            <div class="agenda-controls">
+
+                <button class="btn" id="btnDia"
+                        onclick="mudarVisualizacao('dia')">
+                    Diária
+                </button>
+
+                <button class="btn btn-secondary" id="btnSemana"
+                        onclick="mudarVisualizacao('semana')">
+                    Semanal
+                </button>
+
+                <input type="date" id="dataAgenda"
+                       onchange="renderizarAgenda()">
+
+            </div>
+
+            <div id="agendaDiaria"></div>
+            <div id="agendaSemanal" class="hidden"></div>
+
+        </section>
+
+        <!-- QUADRAS -->
+        <section class="section" id="quadras">
+
+            <div class="section-header">
+                <div>
+                    <h2>Quadras cadastradas</h2>
+                    <p>Gerencie as quadras disponíveis para aluguel.</p>
+                </div>
+
+                <button class="btn" onclick="abrirModalQuadra()">
+                    + Nova quadra
+                </button>
+            </div>
+
+            <div class="courts" id="listaQuadras"></div>
+
+        </section>
+
+    </main>
+</div>
+
+<!-- MODAL DE RESERVA -->
+<div class="modal" id="modalReserva">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2 id="tituloModalReserva">Nova reserva</h2>
+            <button class="close" onclick="fecharModal('modalReserva')">×</button>
+        </div>
+
+        <form id="formReserva">
+
+            <input type="hidden" id="reservaId">
+
+            <div class="form-group">
+                <label for="cliente">Nome do cliente</label>
+                <input type="text" id="cliente"
+                       maxlength="80"
+                       placeholder="Digite o nome completo" required>
+            </div>
+
+            <div class="form-group">
+                <label for="telefone">Telefone</label>
+                <input type="tel" id="telefone"
+                       maxlength="20"
+                       placeholder="(00) 00000-0000" required>
+            </div>
+
+            <div class="form-group">
+                <label for="quadra">Escolha a quadra</label>
+                <select id="quadra" required></select>
+            </div>
+
+            <div class="form-group">
+                <label for="data">Data da reserva</label>
+                <input type="date" id="data" required>
+            </div>
+
+            <div class="form-group">
+                <label for="horario">Horário inicial</label>
+                <input type="time" id="horario" required>
+            </div>
+
+            <div class="form-group">
+                <label for="duracao">Duração</label>
+                <select id="duracao" required>
+                    <option value="1">1 hora</option>
+                    <option value="2">2 horas</option>
+                    <option value="3">3 horas</option>
+                    <option value="4">4 horas</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Valor total</label>
+                <h2 class="green" id="precoReserva">R$ 0,00</h2>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary"
+                        onclick="fecharModal('modalReserva')">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn">
+                    Salvar reserva
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- MODAL DE QUADRA -->
+<div class="modal" id="modalQuadra">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2 id="tituloModalQuadra">Nova quadra</h2>
+            <button class="close" onclick="fecharModal('modalQuadra')">×</button>
+        </div>
+
+        <form id="formQuadra">
+
+            <input type="hidden" id="quadraId">
+
+            <div class="form-group">
+                <label for="nomeQuadra">Nome da quadra</label>
+                <input type="text" id="nomeQuadra"
+                       maxlength="60"
+                       placeholder="Ex.: Quadra Fut7 01" required>
+            </div>
+
+            <div class="form-group">
+                <label for="tipoQuadra">Tipo de gramado</label>
+                <select id="tipoQuadra" required>
+                    <option value="">Selecione</option>
+                    <option value="Grama sintética">Grama sintética</option>
+                    <option value="Grama natural">Grama natural</option>
+                    <option value="Piso esportivo">Piso esportivo</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="precoQuadra">Preço por hora (R$)</label>
+                <input type="number" id="precoQuadra"
+                       min="1" step="0.01" required>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-secondary"
+                        onclick="fecharModal('modalQuadra')">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn">
+                    Salvar quadra
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- MODAL DE DETALHES -->
+<div class="modal" id="modalDetalhes">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Detalhes da reserva</h2>
+            <button class="close" onclick="fecharModal('modalDetalhes')">×</button>
+        </div>
+
+        <div class="details" id="conteudoDetalhes"></div>
+
+        <div class="modal-actions">
+            <button class="btn btn-secondary"
+                    onclick="fecharModal('modalDetalhes')">
+                Fechar
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    /* =====================================
+       DADOS E ARMAZENAMENTO
+    ===================================== */
+
+    const CHAVE_RESERVAS = "quadraMarcada_reservas";
+    const CHAVE_QUADRAS = "quadraMarcada_quadras";
+
+    const quadrasPadrao = [
+        {
+            id: "q1",
+            nome: "Quadra Fut7 01",
+            tipo: "Grama sintética",
+            preco: 120
+        },
+        {
+            id: "q2",
+            nome: "Quadra Fut7 02",
+            tipo: "Grama sintética",
+            preco: 150
+        },
+        {
+            id: "q3",
+            nome: "Quadra Fut7 03",
+            tipo: "Grama natural",
+            preco: 100
+        }
+    ];
+
+    function carregarDados(chave, padrao) {
+        try {
+            const dados = localStorage.getItem(chave);
+            return dados ? JSON.parse(dados) : padrao;
+        } catch {
+            return padrao;
+        }
+    }
+
+    let quadras = carregarDados(CHAVE_QUADRAS, quadrasPadrao);
+    let reservas = carregarDados(CHAVE_RESERVAS, []);
+
+    let visualizacaoAgenda = "dia";
+
+    function salvarDados() {
+        localStorage.setItem(CHAVE_QUADRAS, JSON.stringify(quadras));
+        localStorage.setItem(CHAVE_RESERVAS, JSON.stringify(reservas));
+    }
+
+    /* =====================================
+       FUNÇÕES AUXILIARES
+    ===================================== */
+
+    function gerarId() {
+        return Date.now().toString(36) +
+            Math.random().toString(36).slice(2);
+    }
+
+    function escaparHTML(texto) {
+        return String(texto).replace(/[&<>"']/g, caractere => ({
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        })[caractere]);
+    }
+
+    function moeda(valor) {
+        return Number(valor).toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL"
+        });
+    }
+
+    function dataLocal(date = new Date()) {
+        const ano = date.getFullYear();
+        const mes = String(date.getMonth() + 1).padStart(2, "0");
+        const dia = String(date.getDate()).padStart(2, "0");
+        return `${ano}-${mes}-${dia}`;
+    }
+
+    function formatarData(data) {
+        if (!data) return "";
+        return data.split("-").reverse().join("/");
+    }
+
+    function obterQuadra(id) {
+        return quadras.find(q => q.id === id);
+    }
+
+    function horarioEmMinutos(horario) {
+        const [hora, minuto] = horario.split(":").map(Number);
+        return hora * 60 + minuto;
+    }
+
+    function adicionarMinutos(horario, duracao) {
+        const total = horarioEmMinutos(horario) + duracao * 60;
+        const hora = Math.floor(total / 60);
+        const minuto = total % 60;
+
+        return `${String(hora).padStart(2, "0")}:${String(minuto).padStart(2, "0")}`;
+    }
+
+    function intervaloConflita(inicio1, fim1, inicio2, fim2) {
+        return inicio1 < fim2 && fim1 > inicio2;
+    }
+
+    function obterInicioSemana(data) {
+        const inicio = new Date(data + "T12:00:00");
+        const dia = inicio.getDay();
+        const diferenca = dia === 0 ? -6 : 1 - dia;
+
+        inicio.setDate(inicio.getDate() + diferenca);
+        return inicio;
+    }
+
+    function nomeDia(data) {
+        return new Date(data + "T12:00:00")
+            .toLocaleDateString("pt-BR", { weekday: "long" });
+    }
+
+    /* =====================================
+       MODAIS
+    ===================================== */
+
+    function abrirModal(id) {
+        document.getElementById(id).style.display = "flex";
+    }
+
+    function fecharModal(id) {
+        document.getElementById(id).style.display = "none";
+    }
+
+    document.querySelectorAll(".modal").forEach(modal => {
+        modal.addEventListener("click", event => {
+            if (event.target === modal) {
+                modal.style.display = "none";
+            }
+        });
+    });
+
+    /* =====================================
+       RESERVAS
+    ===================================== */
+
+    function preencherQuadrasSelect(selecionada = "") {
+        const select = document.getElementById("quadra");
+
+        select.innerHTML = '<option value="">Selecione uma quadra</option>';
+
+        quadras.forEach(q => {
+            const option = document.createElement("option");
+            option.value = q.id;
+            option.textContent = `${q.nome} - ${moeda(q.preco)}/hora`;
+            select.appendChild(option);
+        });
+
+        select.value = selecionada;
+    }
+
+    function abrirModalReserva(id = null) {
+        const form = document.getElementById("formReserva");
+        form.reset();
+
+        document.getElementById("reservaId").value = "";
+        document.getElementById("tituloModalReserva").textContent =
+            id ? "Editar reserva" : "Nova reserva";
+
+        preencherQuadrasSelect();
+
+        const campoData = document.getElementById("data");
+        campoData.min = dataLocal();
+
+        if (id) {
+            const reserva = reservas.find(r => r.id === id);
+            if (!reserva) return;
+
+            document.getElementById("reservaId").value = reserva.id;
+            document.getElementById("cliente").value = reserva.cliente;
+            document.getElementById("telefone").value = reserva.telefone;
+
+            preencherQuadrasSelect(reserva.quadraId);
+
+            document.getElementById("data").value = reserva.data;
+            document.getElementById("horario").value = reserva.horario;
+            document.getElementById("duracao").value = reserva.duracao;
+        }
+
+        atualizarPreco();
+        abrirModal("modalReserva");
+    }
+
+    function atualizarPreco() {
+        const quadra = obterQuadra(
+            document.getElementById("quadra").value
+        );
+
+        const duracao = Number(
+            document.getElementById("duracao").value
+        );
+
+        const valor = quadra ? quadra.preco * duracao : 0;
+
+        document.getElementById("precoReserva").textContent =
+            moeda(valor);
+
+        return valor;
+    }
+
+    document.getElementById("quadra")
+        .addEventListener("change", atualizarPreco);
+
+    document.getElementById("duracao")
+        .addEventListener("change", atualizarPreco);
+
+    function verificarConflito(quadraId, data, horario, duracao, idAtual) {
+        const inicio = horarioEmMinutos(horario);
+        const fim = inicio + duracao * 60;
+
+        return reservas.some(reserva => {
+            if (reserva.id === idAtual) return false;
+            if (reserva.quadraId !== quadraId) return false;
+            if (reserva.data !== data) return false;
+
+            const inicioExistente = horarioEmMinutos(reserva.horario);
+            const fimExistente =
+                inicioExistente + Number(reserva.duracao) * 60;
+
+            return intervaloConflita(
+                inicio, fim, inicioExistente, fimExistente
+            );
+        });
+    }
+
+    document.getElementById("formReserva")
+        .addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        const id = document.getElementById("reservaId").value;
+        const cliente = document.getElementById("cliente").value.trim();
+        const telefone = document.getElementById("telefone").value.trim();
+        const quadraId = document.getElementById("quadra").value;
+        const data = document.getElementById("data").value;
+        const horario = document.getElementById("horario").value;
+        const duracao = Number(document.getElementById("duracao").value);
+
+        const quadra = obterQuadra(quadraId);
+
+        if (!cliente || !telefone || !quadra || !data || !horario) {
+            alert("Preencha todos os campos.");
+            return;
+        }
+
+        const telefoneNumeros = telefone.replace(/\D/g, "");
+
+        if (telefoneNumeros.length < 10 || telefoneNumeros.length > 13) {
+            alert("Informe um telefone válido com DDD.");
+            return;
+        }
+
+        if (!Number.isInteger(duracao) || duracao < 1 || duracao > 4) {
+            alert("Selecione uma duração válida.");
+            return;
+        }
+
+        const inicio = horarioEmMinutos(horario);
+        const fim = inicio + duracao * 60;
+
+        if (fim > 24 * 60) {
+            alert("O horário da reserva ultrapassa a meia-noite.");
+            return;
+        }
+
+        if (data < dataLocal()) {
+            alert("Não é possível reservar em uma data passada.");
+            return;
+        }
+
+        const agora = new Date();
+
+        if (data === dataLocal() &&
+            inicio <= agora.getHours() * 60 + agora.getMinutes()) {
+            alert("Escolha um horário futuro.");
+            return;
+        }
+
+        if (verificarConflito(quadraId, data, horario, duracao, id)) {
+            alert("Esta quadra já possui uma reserva nesse horário.");
+            return;
+        }
+
+        const reservaAnterior = reservas.find(r => r.id === id);
+
+        const reserva = {
+            id: id || gerarId(),
+            cliente,
+            telefone,
+            quadraId,
+            data,
+            horario,
+            duracao,
+            valor: quadra.preco * duracao,
+            precoHora: quadra.preco,
+            criadaEm: reservaAnterior?.criadaEm || new Date().toISOString()
+        };
+
+        if (id) {
+            const indice = reservas.findIndex(r => r.id === id);
+            reservas[indice] = reserva;
+        } else {
+            reservas.push(reserva);
+        }
+
+        salvarDados();
+        atualizarSistema();
+        fecharModal("modalReserva");
+
+        alert(id
+            ? "Reserva atualizada com sucesso!"
+            : "Reserva cadastrada com sucesso!");
+    });
+
+    function excluirReserva(id) {
+        const reserva = reservas.find(r => r.id === id);
+        if (!reserva) return;
+
+        if (!confirm(`Deseja excluir a reserva de ${reserva.cliente}?`)) {
+            return;
+        }
+
+        reservas = reservas.filter(r => r.id !== id);
+
+        salvarDados();
+        atualizarSistema();
+
+        alert("Reserva excluída com sucesso!");
+    }
+
+    function verDetalhes(id) {
+        const reserva = reservas.find(r => r.id === id);
+        if (!reserva) return;
+
+        const quadra = obterQuadra(reserva.quadraId);
+
+        document.getElementById("conteudoDetalhes").innerHTML = `
+            <p><strong>Cliente:</strong> ${escaparHTML(reserva.cliente)}</p>
+            <p><strong>Telefone:</strong> ${escaparHTML(reserva.telefone)}</p>
+            <p><strong>Quadra:</strong> ${escaparHTML(quadra?.nome || "Quadra não encontrada")}</p>
+            <p><strong>Data:</strong> ${formatarData(reserva.data)}</p>
+            <p><strong>Horário inicial:</strong> ${reserva.horario}</p>
+            <p><strong>Horário final:</strong> ${adicionarMinutos(reserva.horario, Number(reserva.duracao))}</p>
+            <p><strong>Duração:</strong> ${reserva.duracao} hora(s)</p>
+            <p><strong>Preço por hora:</strong> ${moeda(reserva.precoHora ?? reserva.valor / reserva.duracao)}</p>
+            <p><strong>Valor total:</strong> <span class="green">${moeda(reserva.valor)}</span></p>
+            <p><strong>Status:</strong> Confirmada</p>
+        `;
+
+        abrirModal("modalDetalhes");
+    }
+
+    function renderizarReservas() {
+        const lista = document.getElementById("listaReservas");
+
+        const ordenadas = [...reservas].sort((a, b) =>
+            (a.data + a.horario).localeCompare(b.data + b.horario)
+        );
+
+        if (ordenadas.length === 0) {
+            lista.innerHTML = `
+                <tr>
+                    <td colspan="6" class="empty">
+                        Nenhuma reserva cadastrada.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        lista.innerHTML = ordenadas.map(r => {
+            const quadra = obterQuadra(r.quadraId);
+
+            return `
+                <tr>
+                    <td>${escaparHTML(r.cliente)}</td>
+                    <td>${escaparHTML(quadra?.nome || "Indisponível")}</td>
+                    <td>${formatarData(r.data)}</td>
+                    <td>${r.horario} - ${adicionarMinutos(r.horario, Number(r.duracao))}</td>
+                    <td>${moeda(r.valor)}</td>
+                    <td>
+                        <button class="btn btn-small"
+                            onclick="verDetalhes('${r.id}')">Ver</button>
+
+                        <button class="btn btn-small btn-secondary"
+                            onclick="abrirModalReserva('${r.id}')">Editar</button>
+
+                        <button class="btn btn-small btn-danger"
+                            onclick="excluirReserva('${r.id}')">Excluir</button>
+                    </td>
+                </tr>
+            `;
+        }).join("");
+    }
+
+    /* =====================================
+       QUADRAS
+    ===================================== */
+
+    function abrirModalQuadra(id = null) {
+        const form = document.getElementById("formQuadra");
+        form.reset();
+
+        document.getElementById("quadraId").value = "";
+        document.getElementById("tituloModalQuadra").textContent =
+            id ? "Editar quadra" : "Nova quadra";
+
+        if (id) {
+            const quadra = obterQuadra(id);
+            if (!quadra) return;
+
+            document.getElementById("quadraId").value = quadra.id;
+            document.getElementById("nomeQuadra").value = quadra.nome;
+            document.getElementById("tipoQuadra").value = quadra.tipo;
+            document.getElementById("precoQuadra").value = quadra.preco;
+        }
+
+        abrirModal("modalQuadra");
+    }
+
+    document.getElementById("formQuadra")
+        .addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        const id = document.getElementById("quadraId").value;
+        const nome = document.getElementById("nomeQuadra").value.trim();
+        const tipo = document.getElementById("tipoQuadra").value;
+        const preco = Number(document.getElementById("precoQuadra").value);
+
+        if (!nome || !tipo || !Number.isFinite(preco) || preco <= 0) {
+            alert("Preencha os dados da quadra corretamente.");
+            return;
+        }
+
+        const nomeDuplicado = quadras.some(q =>
+            q.nome.toLowerCase() === nome.toLowerCase() && q.id !== id
+        );
+
+        if (nomeDuplicado) {
+            alert("Já existe uma quadra com esse nome.");
+            return;
+        }
+
+        if (id) {
+            const indice = quadras.findIndex(q => q.id === id);
+            quadras[indice] = { id, nome, tipo, preco };
+        } else {
+            quadras.push({
+                id: gerarId(),
+                nome,
+                tipo,
+                preco
+            });
+        }
+
+        salvarDados();
+        atualizarSistema();
+        fecharModal("modalQuadra");
+
+        alert(id
+            ? "Quadra atualizada com sucesso!"
+            : "Quadra cadastrada com sucesso!");
+    });
+
+    function excluirQuadra(id) {
+        const quadra = obterQuadra(id);
+        if (!quadra) return;
+
+        const possuiReservas = reservas.some(r => r.quadraId === id);
+
+        if (possuiReservas) {
+            alert("Não é possível excluir esta quadra porque existem reservas vinculadas a ela. Exclua ou transfira as reservas primeiro.");
+            return;
+        }
+
+        if (!confirm(`Deseja excluir a ${quadra.nome}?`)) return;
+
+        quadras = quadras.filter(q => q.id !== id);
+
+        salvarDados();
+        atualizarSistema();
+
+        alert("Quadra excluída com sucesso!");
+    }
+
+    function renderizarQuadras() {
+        const lista = document.getElementById("listaQuadras");
+
+        if (quadras.length === 0) {
+            lista.innerHTML = `
+                <p class="empty">Nenhuma quadra cadastrada.</p>
+            `;
+            return;
+        }
+
+        lista.innerHTML = quadras.map(q => `
+            <div class="court">
+                <div class="court-icon">⚽</div>
+                <h3>${escaparHTML(q.nome)}</h3>
+                <p>${escaparHTML(q.tipo)}</p>
+                <p>${moeda(q.preco)} por hora</p>
+                <span class="status">Cadastrada</span>
+
+                <div class="court-actions">
+                    <button class="btn btn-small btn-secondary"
+                        onclick="abrirModalQuadra('${q.id}')">
+                        Editar
+                    </button>
+
+                    <button class="btn btn-small btn-danger"
+                        onclick="excluirQuadra('${q.id}')">
+                        Excluir
+                    </button>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    /* =====================================
+       AGENDA DIÁRIA E SEMANAL
+    ===================================== */
+
+    function mudarVisualizacao(tipo) {
+        visualizacaoAgenda = tipo;
+
+        document.getElementById("agendaDiaria")
+            .classList.toggle("hidden", tipo !== "dia");
+
+        document.getElementById("agendaSemanal")
+            .classList.toggle("hidden", tipo !== "semana");
+
+        document.getElementById("btnDia").className =
+            tipo === "dia" ? "btn" : "btn btn-secondary";
+
+        document.getElementById("btnSemana").className =
+            tipo === "semana" ? "btn" : "btn btn-secondary";
+
+        renderizarAgenda();
+    }
+
+    function criarItemAgenda(reserva) {
+        const quadra = obterQuadra(reserva.quadraId);
+
+        return `
+            <div class="agenda-item"
+                onclick="verDetalhes('${reserva.id}')">
+                <strong>${reserva.horario} - ${adicionarMinutos(reserva.horario, Number(reserva.duracao))}</strong>
+                ${escaparHTML(reserva.cliente)}<br>
+                ${escaparHTML(quadra?.nome || "Quadra")}
+            </div>
+        `;
+    }
+
+    function renderizarAgenda() {
+        const campoData = document.getElementById("dataAgenda");
+        const dataSelecionada = campoData.value || dataLocal();
+
+        if (visualizacaoAgenda === "dia") {
+            const reservasDia = reservas
+                .filter(r => r.data === dataSelecionada)
+                .sort((a, b) => a.horario.localeCompare(b.horario));
+
+            document.getElementById("agendaDiaria").innerHTML = `
+                <h3 style="margin-bottom:15px">
+                    ${nomeDia(dataSelecionada)} - ${formatarData(dataSelecionada)}
+                </h3>
+
+                ${reservasDia.length
+                    ? reservasDia.map(criarItemAgenda).join("")
+                    : '<p class="empty">Nenhuma reserva para este dia.</p>'
+                }
+            `;
+
+            return;
+        }
+
+        const inicioSemana = obterInicioSemana(dataSelecionada);
+        let conteudo = "";
+
+        for (let i = 0; i < 7; i++) {
+            const dia = new Date(inicioSemana);
+            dia.setDate(inicioSemana.getDate() + i);
+
+            const data = dataLocal(dia);
+
+            const reservasDia = reservas
+                .filter(r => r.data === data)
+                .sort((a, b) => a.horario.localeCompare(b.horario));
+
+            conteudo += `
+                <div class="agenda-day">
+                    <h3>${nomeDia(data)}</h3>
+                    <p class="day-date">${formatarData(data)}</p>
+
+                    ${reservasDia.length
+                        ? reservasDia.map(criarItemAgenda).join("")
+                        : '<p class="agenda-empty">Sem reservas</p>'
+                    }
+                </div>
+            `;
+        }
+
+        document.getElementById("agendaSemanal").innerHTML = `
+            <div class="agenda-grid">${conteudo}</div>
+        `;
+    }
+
+    /* =====================================
+       PAINEL E ATUALIZAÇÃO GERAL
+    ===================================== */
+
+    function atualizarPainel() {
+        const hoje = dataLocal();
+
+        document.getElementById("totalReservas").textContent =
+            reservas.length;
+
+        document.getElementById("totalQuadras").textContent =
+            quadras.length;
+
+        document.getElementById("reservasHoje").textContent =
+            reservas.filter(r => r.data === hoje).length;
+
+        document.getElementById("valorTotal").textContent =
+            moeda(reservas.reduce((total, r) => total + Number(r.valor), 0));
+    }
+
+    function atualizarSistema() {
+        salvarDados();
+        atualizarPainel();
+        renderizarReservas();
+        renderizarQuadras();
+        renderizarAgenda();
+    }
+
+    /* =====================================
+       INICIALIZAÇÃO
+    ===================================== */
+
+    document.getElementById("dataAgenda").value = dataLocal();
+
+    atualizarSistema();
+</script>
+
+</body>
+</html>
