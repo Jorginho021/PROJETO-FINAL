@@ -1,173 +1,97 @@
-⚽ Sistema Web de Gerenciamento e Aluguel de Quadras Fut7
+# ⚽ Sistema Web de Gerenciamento e Aluguel de Quadras Fut7
 
-Projeto desenvolvido na disciplina Projeto Aplicado à Informática III.
+Projeto desenvolvido na disciplina **Projeto Aplicado à Informática III**.
 
-Professor: Éder Rosso
+**Professor:** Éder Rosso  
+**Instituição:** Colégio Ulbra São Lucas
 
-📌 Sobre o projeto
+---
 
-O Fut7 é um sistema web desenvolvido para facilitar e modernizar o processo de gerenciamento e aluguel de quadras de futebol 7.
+## 📌 Sobre o projeto
+
+O **Fut7** é um sistema web desenvolvido para facilitar e modernizar o processo de gerenciamento e aluguel de quadras de futebol 7.
 
 A plataforma tem como objetivo oferecer praticidade aos clientes, permitindo consultar quadras, verificar horários disponíveis e realizar agendamentos de forma simples e organizada.
 
-Além disso, o sistema disponibiliza funcionalidades administrativas para auxiliar no gerenciamento das quadras e das reservas.
+Além disso, o sistema conta com funcionalidades administrativas para auxiliar no controle das quadras, horários e reservas.
 
-⚙️ Funcionalidades do sistema
+---
 
-👤 Clientes
+## 🎯 Objetivos do sistema
 
-Consultar quadras disponíveis.
+- ⚽ Facilitar o aluguel de quadras de futebol 7.
+- 📅 Permitir a consulta de horários disponíveis.
+- 📝 Possibilitar a realização de agendamentos.
+- 🏟️ Organizar o gerenciamento das quadras.
+- 👤 Oferecer uma experiência simples e intuitiva aos usuários.
+- 🔐 Garantir o controle de acesso às funcionalidades do sistema.
 
-Visualizar horários disponíveis.
+---
 
-Realizar agendamentos.
+## 🚀 Funcionalidades
 
-Consultar informações das reservas.
+- Cadastro e login de usuários.
+- Consulta das quadras disponíveis.
+- Visualização de horários.
+- Realização de reservas.
+- Gerenciamento de quadras.
+- Controle de agendamentos.
+- Interface responsiva e intuitiva.
 
-🔐 Administradores
+---
 
-Gerenciar quadras cadastradas.
+## 🛠️ Tecnologias utilizadas
 
-Administrar horários disponíveis.
+As seguintes tecnologias foram utilizadas no desenvolvimento do projeto:
 
-Visualizar e gerenciar agendamentos.
+| Tecnologia | Utilização |
+|---|---|
+| 🌐 HTML5 | Estrutura das páginas |
+| 🎨 CSS3 | Estilização e layout |
+| ⚡ JavaScript | Interatividade |
+| 🐘 PHP | Processamento e funcionalidades do sistema |
+| 🗄️ MySQL | Gerenciamento do banco de dados |
+| ☁️ InfinityFree | Hospedagem do sistema e banco de dados |
+| 🐙 GitHub | Versionamento e armazenamento do código |
 
-Atualizar informações do sistema.
+---
 
-💻 Tecnologias utilizadas
+## 🗄️ Banco de dados
 
-O projeto foi desenvolvido utilizando tecnologias de desenvolvimento web e banco de dados.
+O projeto utiliza o **MySQL** para armazenar e organizar as informações do sistema.
 
-HTML5: estruturação das páginas.
+O banco de dados foi criado e configurado por meio da plataforma **InfinityFree**, que também é utilizada para hospedar o projeto.
 
-CSS3: estilização e identidade visual.
+Ele é responsável por armazenar informações relacionadas aos usuários, quadras, horários e reservas, permitindo o funcionamento das principais funcionalidades da aplicação.
 
-JavaScript: interatividade da interface.
+---
 
-PHP: desenvolvimento da lógica e funcionalidades do sistema.
+## 🌐 Hospedagem
 
-MySQL: armazenamento e gerenciamento das informações.
+O sistema está hospedado na plataforma **InfinityFree**, que permite disponibilizar aplicações web utilizando PHP e MySQL.
 
-InfinityFree: hospedagem do sistema e do banco de dados.
+O código-fonte do projeto está armazenado no **GitHub**, facilitando o controle de versões, a organização dos arquivos e o desenvolvimento em equipe.
 
-Git e GitHub: controle de versão e organização do desenvolvimento.
+---
 
-🗄️ Banco de dados
+## 📂 Estrutura do projeto
 
-O sistema utiliza MySQL como sistema gerenciador de banco de dados, hospedado por meio da plataforma InfinityFree.
+A organização dos arquivos segue a estrutura de desenvolvimento da aplicação, separando os arquivos responsáveis pela interface, funcionalidades e conexão com o banco de dados.
 
-O banco de dados é responsável por armazenar e organizar as informações necessárias para o funcionamento da aplicação, como dados dos usuários, quadras, horários e agendamentos.
+---
 
-A integração entre PHP e MySQL permite realizar operações de cadastro, consulta, atualização e exclusão de informações.
+## 👨‍💻 Equipe de desenvolvimento
 
-📋 Organização do desenvolvimento
+Projeto desenvolvido em equipe como parte das atividades da disciplina **Projeto Aplicado à Informática III**.
 
-O desenvolvimento foi organizado por meio do GitHub, utilizando ferramentas para facilitar a colaboração e o acompanhamento das atividades da equipe.
+---
 
-Foram utilizados recursos como:
+## 🎓 Finalidade acadêmica
 
-Issues: registro e acompanhamento de tarefas.
+Este projeto foi desenvolvido com o objetivo de aplicar, na prática, os conhecimentos adquiridos durante o curso, envolvendo desenvolvimento web, programação em PHP, manipulação de banco de dados MySQL e organização de projetos utilizando GitHub.
 
-Projects: organização das atividades.
+O desenvolvimento também proporcionou experiência com trabalho em equipe e resolução de problemas relacionados à criação de sistemas web.
 
-Milestones: definição e acompanhamento das etapas.
+---
 
-Commits: registro das alterações realizadas no código.
-
-Pull Requests: revisão e integração de alterações.
-
-Releases: organização das versões do projeto.
-
-👥 Equipe de desenvolvimento
-
-Integrante
-
-Função
-
-Responsabilidades
-
-GitHub
-
-Lucas Crippa
-
-Líder
-
-Organização, requisitos e documentação
-
-lucaszcrippa
-
-Isaac
-
-Front-end
-
-Desenvolvimento com HTML, CSS e JavaScript
-
-IsaacRamosMNZ
-
-Antonio
-
-Back-end
-
-Desenvolvimento em PHP e integração com o banco de dados
-
-AntonioLesnik
-
-Jorge
-
-Qualidade/DevOps
-
-Revisão de código e acompanhamento do desenvolvimento
-
-Jorginho021
-
-Otávio
-
-Banco de dados
-
-Modelagem e gerenciamento do banco de dados
-
-tavivo1
-
-🚀 Como executar o projeto
-
-Pré-requisitos
-
-PHP instalado ou XAMPP.
-
-MySQL.
-
-Navegador de internet.
-
-Arquivos do projeto.
-
-Instalação
-
-1. Clone o repositório:
-
-git clone URL-DO-REPOSITORIO
-
-2. Configure o ambiente local:
-
-Coloque os arquivos do projeto na pasta htdocs, caso esteja utilizando o XAMPP.
-
-3. Configure o banco de dados:
-
-Ajuste as informações de conexão no arquivo PHP responsável pela comunicação com o banco de dados.
-
-4. Inicie o servidor:
-
-Ative o Apache e o MySQL pelo painel do XAMPP.
-
-5. Acesse o sistema:
-
-Abra o navegador e acesse o endereço local correspondente à pasta do projeto.
-
-Para utilizar a versão hospedada, devem ser utilizadas as configurações de conexão disponibilizadas pelo InfinityFree.
-
-🎯 Objetivo acadêmico
-
-O projeto tem como finalidade aplicar, na prática, os conhecimentos adquiridos durante a disciplina Projeto Aplicado à Informática III, envolvendo desenvolvimento web, programação em PHP, banco de dados MySQL, trabalho em equipe e utilização de ferramentas de controle de versão.
-
-📄 Licença
-
-Projeto desenvolvido para fins educacionais, como parte das atividades do Colégio Ulbra São Lucas.
+**⚽ Fut7 — Mais praticidade, organização e facilidade na hora de jogar!**
