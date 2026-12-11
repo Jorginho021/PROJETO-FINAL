@@ -84,6 +84,57 @@ A organização dos arquivos segue a estrutura de desenvolvimento da aplicação
 
 Projeto desenvolvido em equipe como parte das atividades da disciplina **Projeto Aplicado à Informática III**.
 
+Jorge Líder do projeto
+Coordenação da equipe e acompanhamento das atividades.
+
+
+
+Antônio Back-end
+
+Desenvolvimento da lógica e funcionalidades do sistema.
+
+
+
+Isaac Front-end
+
+Desenvolvimento da interface e experiência visual.
+
+
+
+Lucas Banco de dados
+
+Criação, organização e gerenciamento do banco de dados.
+
+
+
+Otávio QA (Quality Assurance)
+
+Testes, identificação de erros e controle de qualidade.
+
+Quadro Kanban
+
+A fazer
+0 tarefas
+
+Nenhuma tarefa pendente.
+
+Em andamento
+0 tarefas
+
+Nenhuma tarefa em andamento.
+
+Concluído
+Projeto finalizado
+
+- Planejamento do sistema.
+- Desenvolvimento do front-end.
+- Desenvolvimento do back-end.
+- Criação e configuração do banco de dados.
+- Integração entre as funcionalidades.
+- Testes e correção de erros.
+- Configuração da hospedagem InfinityFree.
+- Documentação e finalização.
+
 ---
 
 ## 🎓 Finalidade acadêmica
