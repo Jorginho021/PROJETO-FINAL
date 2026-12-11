@@ -1,6 +1,0 @@
-.page-users .form-layout { grid-template-columns: minmax(260px, .7fr) minmax(0, 1.3fr); }
-.page-users table { min-width: 580px; }
-.page-users .form-actions { margin-top: 20px; }
-@media (max-width: 980px) {
-  .page-users .form-layout { grid-template-columns: 1fr; }
-}
