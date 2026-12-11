@@ -1,0 +1,30 @@
+.landing-page { min-height: 100vh; background: linear-gradient(180deg, #edf6ef 0, var(--canvas) 420px); }
+.landing-header { display: flex; width: min(1120px, calc(100% - 40px)); align-items: center; justify-content: space-between; margin: 0 auto; padding: 22px 0; }
+.landing-header .brand { margin: 0; color: var(--ink); }
+.landing-main { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+.landing-hero { max-width: 700px; margin: 64px auto 43px; text-align: center; }
+.landing-eyebrow { color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: 2px; }
+.landing-hero h1 { margin: 13px 0; font-size: clamp(36px, 6vw, 58px); letter-spacing: -2px; line-height: 1.05; }
+.landing-hero > p:last-child { color: var(--muted); font-size: 17px; line-height: 1.6; }
+.landing-choices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.landing-card { display: flex; min-height: 265px; flex-direction: column; padding: 25px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); transition: transform .18s ease, box-shadow .18s ease; }
+.landing-card:hover, .landing-card:focus-visible { transform: translateY(-4px); box-shadow: 0 16px 38px #14271a14; }
+.landing-icon { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 14px; background: #e6f5eb; font-size: 24px; }
+.landing-card-owner .landing-icon { background: #fff3da; }
+.landing-card-admin .landing-icon { background: #eaf0fa; }
+.landing-card h2 { margin: 23px 0 8px; font-size: 20px; }
+.landing-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+.landing-action { display: flex; justify-content: space-between; margin-top: auto; padding-top: 24px; color: var(--green-dark); font-size: 13px; font-weight: 800; }
+.landing-footer { padding: 42px 20px 24px; color: var(--muted); text-align: center; font-size: 12px; }
+@media (max-width: 800px) {
+  .landing-hero { margin-top: 42px; }
+  .landing-choices { grid-template-columns: 1fr; max-width: 540px; margin: 0 auto; }
+  .landing-card { min-height: 225px; }
+}
+@media (max-width: 480px) {
+  .landing-header, .landing-main { width: min(100% - 28px, 1120px); }
+  .landing-hero { margin: 33px auto 27px; }
+  .landing-hero h1 { letter-spacing: -1px; }
+  .landing-hero > p:last-child { font-size: 15px; }
+  .landing-card { padding: 21px; }
+}

@@ -1,0 +1,16 @@
+QUADRA MARCADA - PUBLICAÇÃO NO INFINITYFREE
+
+1) No painel InfinityFree, confirme os dados do MySQL e a senha atual.
+2) Abra config/database.local.php e substitua COLOQUE_AQUI_A_SENHA_DO_MYSQL pela senha do banco.
+3) Se host, nome do banco ou usuário forem diferentes no painel, atualize também esses campos.
+4) No phpMyAdmin, selecione o banco e importe database.sql (somente em instalação nova).
+5) Envie o CONTEÚDO desta pasta diretamente para htdocs, mantendo as pastas.
+6) Acesse seu domínio, entre em /login.php e escolha "Configurar o primeiro administrador".
+7) Cadastre uma quadra e teste uma reserva.
+
+IMPORTANTE:
+- Não envie apenas index.html: o sistema real é PHP.
+- Não coloque os arquivos dentro de uma subpasta de htdocs, a menos que configure base_url.
+- Não publique config/database.local.php.
+- A pasta backend/ é uma API separada e não é necessária para o InfinityFree.
+- Não existe como garantir "rodar de primeira" antes de inserir a senha correta e importar o banco no painel.

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Sistema de gerenciamento de quadras e reservas esportivas.">
+  <title>Quadra Marcada</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/demo.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="#" aria-label="Quadra Marcada - início">⚽ Quadra Marcada</a>
+    <nav aria-label="Navegação principal">
+      <button type="button" data-tela="agenda" class="nav-btn ativo" aria-current="page">Agenda</button>
+      <button type="button" data-tela="quadras" class="nav-btn">Quadras</button>
+    </nav>
+  </header>
+
+  <section class="destaque">
+    <p class="chamada">Seu jogo começa aqui</p>
+    <p>Escolha a quadra, marque o horário e chame o time.</p>
+    <p id="modo-demo" class="selo-demo" hidden>Modo demonstração: dados salvos neste navegador.</p>
+  </section>
+
+  <main>
+    <div id="aviso" class="aviso" role="status" aria-live="polite" hidden></div>
+
+    <section id="tela-agenda" class="painel">
+      <form id="form-reserva" class="cartao formulario">
+        <h2 id="titulo-reserva">Nova reserva</h2>
+        <label>Quadra
+          <select name="quadraId" required>
+            <option value="">Carregando quadras...</option>
+          </select>
+        </label>
+        <label>Nome do cliente
+          <input name="nomeCliente" autocomplete="name" required minlength="3" maxlength="80" placeholder="Nome completo">
+        </label>
+        <label>Telefone
+          <input name="telefone" type="tel" autocomplete="tel" required minlength="8" maxlength="20" placeholder="(00) 00000-0000">
+        </label>
+        <label>Início
+          <input name="inicio" type="datetime-local" required>
+        </label>
+        <label>Fim
+          <input name="fim" type="datetime-local" required>
+        </label>
+        <div class="acoes">
+          <button type="submit">Salvar reserva</button>
+          <button type="button" class="secundario" data-cancelar="reserva">Limpar</button>
+        </div>
+      </form>
+
+      <div class="conteudo-lista">
+        <div class="filtros">
+          <label>Data
+            <input id="data" type="date">
+          </label>
+          <label>Visualizar por
+            <select id="periodo">
+              <option value="dia">Dia</option>
+              <option value="semana">Semana</option>
+            </select>
+          </label>
+          <button id="atualizar-agenda" type="button" class="secundario">Atualizar</button>
+        </div>
+        <div id="lista-reservas" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="tela-quadras" class="painel" hidden>
+      <form id="form-quadra" class="cartao formulario">
+        <h2 id="titulo-quadra">Nova quadra</h2>
+        <label>Nome da quadra
+          <input name="nome" required minlength="3" maxlength="60" placeholder="Ex.: Quadra 1">
+        </label>
+        <label>Tipo
+          <select name="tipo" required>
+            <option value="society">Society</option>
+            <option value="futsal">Futsal</option>
+            <option value="campo">Campo</option>
+          </select>
+        </label>
+        <label>Preço por hora (R$)
+          <input name="precoHora" type="number" min="1" step="0.01" required placeholder="Ex.: 100,00">
+        </label>
+        <label class="linha">
+          <input name="ativa" type="checkbox" checked>
+          Disponível para reserva
+        </label>
+        <div class="acoes">
+          <button type="submit">Salvar quadra</button>
+          <button type="button" class="secundario" data-cancelar="quadra">Limpar</button>
+        </div>
+      </form>
+      <div id="lista-quadras" class="conteudo-lista" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>Quadra Marcada · Sistema demonstrativo de gerenciamento de reservas</footer>
+</body>
+</html>
